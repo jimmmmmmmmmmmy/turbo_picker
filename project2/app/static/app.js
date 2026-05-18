@@ -587,7 +587,10 @@ async function loadMeta() {
   document.getElementById("top-k").value = 10;
   refreshHeroPreviews();
   renderTeamBucket();
-  document.getElementById("status").textContent = `${state.meta.model_name} loaded`;
+  const status = document.getElementById("status");
+  status.classList.remove("status--loading", "status--error");
+  status.classList.add("status--live");
+  status.setAttribute("aria-label", `${state.meta.model_name} loaded`);
   const window = state.meta.data_window || {};
   const matchCount = Number(window.matches || 0);
   document.getElementById("data-window").textContent =
@@ -761,6 +764,9 @@ document.getElementById("clear-team").addEventListener("click", clearTeamComp);
 loadMeta()
   .then(() => document.getElementById("picker-form").requestSubmit())
   .catch((error) => {
-    document.getElementById("status").textContent = "Model failed to load";
+    const status = document.getElementById("status");
+    status.classList.remove("status--loading", "status--live");
+    status.classList.add("status--error");
+    status.setAttribute("aria-label", "Model failed to load");
     document.getElementById("recommendations").innerHTML = `<p class="error">${error.message}</p>`;
   });

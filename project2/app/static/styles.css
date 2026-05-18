@@ -62,12 +62,28 @@ h2 {
 }
 
 .status {
-  min-width: 180px;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  color: var(--muted);
-  text-align: right;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  border: 2px solid rgba(246, 241, 232, 0.28);
+  border-radius: 999px;
+  background: #7f7669;
+  box-shadow: 0 0 0 4px rgba(127, 118, 105, 0.12);
+}
+
+.status--loading {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(217, 168, 79, 0.14);
+}
+
+.status--live {
+  background: var(--good);
+  box-shadow: 0 0 0 4px rgba(98, 189, 132, 0.18);
+}
+
+.status--error {
+  background: var(--warn);
+  box-shadow: 0 0 0 4px rgba(216, 105, 94, 0.16);
 }
 
 .workspace {
@@ -845,8 +861,7 @@ button.lane-button[aria-pressed="true"] {
   }
 
   .status {
-    width: 100%;
-    text-align: left;
+    margin-top: 2px;
   }
 
   .team-builder__header {
