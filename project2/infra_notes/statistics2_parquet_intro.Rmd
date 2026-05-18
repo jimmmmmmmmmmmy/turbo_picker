@@ -1,0 +1,656 @@
+---
+title: "Statistics 2 Parquet EDA Starter"
+author: "James/Leo/Muhammed"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+---
+
+```{r setup, message=FALSE, warning=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  message = FALSE,
+  warning = FALSE,
+  fig.width = 8,
+  fig.height = 5
+)
+
+library(arrow)
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(scales)
+
+theme_set(theme_minimal(base_size = 13))
+```
+
+## Purpose
+
+This notebook is a starter guide for working with the Statistics 2 Dota 2 Turbo
+player-match parquet dataset.
+
+It has two jobs:
+
+1. Show how to load and query partitioned parquet data without accidentally
+   pulling the whole dataset into memory.
+2. Give newcomers a first-pass EDA workflow that matches the preliminary
+   project plan: categorical summaries, grouped performance plots, feature
+   relationships, and model-ready samples.
+
+The dataset grain is:
+
+```text
+one row = one player in one public Turbo match
+```
+
+The central project question is:
+
+```text
+How do player role and performance metrics affect individual performance
+and match outcomes in Turbo Dota 2?
+```
+
+## EDA Roadmap
+
+The preliminary plan points us toward these first checks.
+
+```{r eda-roadmap}
+eda_roadmap <- data.frame(
+  Question = c(
+    "How much data do we have?",
+    "How are role and side represented?",
+    "Do core and support players differ in performance?",
+    "Do wins and losses separate in basic feature space?",
+    "Which numerical features move together?",
+    "What would a modeling data frame look like?"
+  ),
+  Example = c(
+    "Row counts, match counts, date partitions",
+    "Frequency tables for role and side",
+    "GPM, XPM, kills, deaths, assists, damage, last hits",
+    "Win/loss-colored scatterplots and pairs plots",
+    "Correlation heatmap for candidate regression predictors",
+    "Small samples for linear and logistic regression"
+  )
+)
+
+knitr::kable(eda_roadmap)
+```
+
+## Dataset Location
+
+Use the local path if the parquet files have already been synced. Otherwise,
+use the S3 path.
+
+```{r dataset-path}
+local_dataset <- "project2/sample_data/statistics2/player_match_rows_parquet"
+
+s3_dataset <- paste0(
+  "s3://dota-analytics-project2-993445502942-us-east-1/",
+  "project2/statistics2/player_match_rows/player_match_rows_parquet/"
+)
+
+dataset_path <- if (dir.exists(local_dataset)) {
+  local_dataset
+} else {
+  s3_dataset
+}
+
+dataset_path
+```
+
+If you are reading from S3 and do not use the default AWS profile, set the
+profile before opening the dataset:
+
+```{r aws-profile-example, eval=FALSE}
+Sys.setenv(AWS_PROFILE = "dota-project2")
+Sys.setenv(AWS_REGION = "us-east-1")
+```
+
+## Open The Parquet Dataset
+
+`open_dataset()` does not load all rows into memory. It creates a lazy Arrow
+dataset that can be queried with `dplyr`.
+
+```{r open-dataset}
+player_rows <- open_dataset(
+  dataset_path,
+  format = "parquet"
+)
+
+player_rows
+```
+
+The folder is partitioned by date using directories such as
+`dt=2026-05-13`. Arrow recognizes `dt` as a partition column, so it can be
+used like a normal column.
+
+## Variable Guide
+
+These are the columns used in the first-pass EDA and planned models.
+
+```{r variable-guide}
+variable_guide <- data.frame(
+  Group = c(
+    "Identifiers", "Identifiers", "Categorical", "Categorical",
+    "Outcome", "Continuous response", "Economy", "Economy",
+    "Combat", "Combat", "Combat", "Combat",
+    "Objective", "Match context", "Match context"
+  ),
+  Column = c(
+    "match_id", "dt", "role", "side",
+    "win", "gpm", "xp_per_minute", "last_hits",
+    "kills", "deaths", "assists", "hero_damage",
+    "tower_damage", "match_duration", "match_minutes"
+  ),
+  Why_it_matters = c(
+    "Groups the 10 player rows from one match",
+    "Partition column for date filters",
+    "Core vs support comparison",
+    "Radiant vs Dire comparison",
+    "Logistic regression response",
+    "Linear regression response",
+    "Experience accumulation",
+    "Resource collection and farm role",
+    "Combat output",
+    "Negative outcome / risk",
+    "Teamfight participation",
+    "Damage output",
+    "Objective pressure",
+    "Game length control",
+    "Readable game length in minutes"
+  )
+)
+
+knitr::kable(variable_guide)
+```
+
+## Whole-Dataset Summary
+
+This scans the parquet dataset but returns only one summary row.
+
+```{r whole-dataset-summary}
+dataset_summary <- player_rows %>%
+  summarise(
+    player_rows = n(),
+    matches = n_distinct(match_id),
+    min_date = min(dt),
+    max_date = max(dt)
+  ) %>%
+  collect()
+
+dataset_summary
+```
+
+## Date Partitions
+
+Partition checks are useful because most parquet workflows become faster when
+we filter by partition columns such as `dt`.
+
+```{r date-summary}
+date_summary <- player_rows %>%
+  group_by(dt) %>%
+  summarise(
+    player_rows = n(),
+    matches = n_distinct(match_id),
+    .groups = "drop"
+  ) %>%
+  collect() %>%
+  mutate(dt = as.Date(dt)) %>%
+  arrange(dt)
+
+date_summary
+```
+
+```{r date-summary-plot}
+ggplot(date_summary, aes(x = dt, y = matches)) +
+  geom_col(fill = "#4c78a8") +
+  scale_y_continuous(labels = comma) +
+  labs(
+    title = "Turbo Matches by Date Partition",
+    x = "Date",
+    y = "Matches"
+  )
+```
+
+## Small Preview Data Frame
+
+For a preview, select useful columns and collect only a few rows. Avoid calling
+`collect()` on `player_rows` directly.
+
+```{r preview-dataframe}
+preview_rows <- player_rows %>%
+  select(
+    match_id,
+    dt,
+    side,
+    role,
+    farm_position,
+    win,
+    gpm,
+    xp_per_minute,
+    kills,
+    deaths,
+    assists,
+    hero_damage,
+    last_hits,
+    match_duration
+  ) %>%
+  head(12) %>%
+  collect()
+
+preview_rows
+```
+
+## Categorical EDA: Role And Side
+
+The preliminary plan calls out `role` and `side` as the main categorical
+variables. This table is computed from the full dataset, but only the grouped
+summary is collected into R.
+
+```{r role-side-summary}
+role_side_summary <- player_rows %>%
+  filter(!is.na(role), !is.na(side), !is.na(gpm), !is.na(win)) %>%
+  group_by(role, side) %>%
+  summarise(
+    player_rows = n(),
+    avg_gpm = mean(gpm),
+    avg_xpm = mean(xp_per_minute),
+    avg_kills = mean(kills),
+    avg_deaths = mean(deaths),
+    avg_assists = mean(assists),
+    avg_hero_damage = mean(hero_damage),
+    avg_last_hits = mean(last_hits),
+    win_rate = mean(win),
+    .groups = "drop"
+  ) %>%
+  collect() %>%
+  arrange(role, side)
+
+role_side_summary
+```
+
+```{r role-side-count-plot}
+ggplot(role_side_summary, aes(x = role, y = player_rows, fill = side)) +
+  geom_col(position = position_dodge(width = 0.75), width = 0.65) +
+  scale_y_continuous(labels = comma) +
+  labs(
+    title = "Player Rows by Role and Side",
+    x = "Role",
+    y = "Player rows",
+    fill = "Side"
+  )
+```
+
+```{r win-rate-plot}
+ggplot(role_side_summary, aes(x = role, y = win_rate, fill = side)) +
+  geom_col(position = position_dodge(width = 0.75), width = 0.65) +
+  scale_y_continuous(labels = percent_format(accuracy = 0.1)) +
+  labs(
+    title = "Win Rate by Role and Side",
+    subtitle = "This is a categorical outcome summary, not yet a regression model",
+    x = "Role",
+    y = "Win rate",
+    fill = "Side"
+  )
+```
+
+## Performance Summary By Role And Side
+
+These grouped means are a compact way to compare resource collection, combat
+output, and deaths before fitting any model.
+
+```{r grouped-performance-plot}
+role_side_long <- role_side_summary %>%
+  select(
+    role,
+    side,
+    avg_gpm,
+    avg_xpm,
+    avg_kills,
+    avg_deaths,
+    avg_assists,
+    avg_hero_damage,
+    avg_last_hits
+  ) %>%
+  pivot_longer(
+    cols = starts_with("avg_"),
+    names_to = "metric",
+    values_to = "value"
+  ) %>%
+  mutate(
+    metric = recode(
+      metric,
+      avg_gpm = "GPM",
+      avg_xpm = "XPM",
+      avg_kills = "Kills",
+      avg_deaths = "Deaths",
+      avg_assists = "Assists",
+      avg_hero_damage = "Hero damage",
+      avg_last_hits = "Last hits"
+    )
+  )
+
+ggplot(role_side_long, aes(x = role, y = value, fill = side)) +
+  geom_col(position = position_dodge(width = 0.75), width = 0.65) +
+  facet_wrap(~metric, scales = "free_y") +
+  labs(
+    title = "Average Performance Metrics by Role and Side",
+    x = "Role",
+    y = "Average value",
+    fill = "Side"
+  )
+```
+
+## A Plotting Sample
+
+Raw plots such as boxplots and scatterplots need row-level data. Instead of
+collecting all 26 million player rows, this chunk collects one date partition
+and then samples from that partition.
+
+```{r plotting-sample}
+sample_date <- as.character(dataset_summary$max_date[[1]])
+
+plot_sample_raw <- player_rows %>%
+  filter(dt == sample_date) %>%
+  select(
+    match_id,
+    dt,
+    side,
+    role,
+    win,
+    gpm,
+    xp_per_minute,
+    kills,
+    deaths,
+    assists,
+    hero_damage,
+    tower_damage,
+    last_hits,
+    denies,
+    level,
+    match_duration,
+    match_minutes
+  ) %>%
+  collect()
+
+set.seed(5205)
+plot_sample_n <- min(50000, nrow(plot_sample_raw))
+
+plot_sample <- plot_sample_raw %>%
+  slice_sample(n = plot_sample_n) %>%
+  mutate(
+    dt = as.Date(dt),
+    result = factor(if_else(win == 1, "Win", "Loss"), levels = c("Loss", "Win"))
+  )
+
+data.frame(
+  sample_date = sample_date,
+  sampled_player_rows = nrow(plot_sample),
+  source_partition_rows = nrow(plot_sample_raw)
+)
+```
+
+## Distribution EDA: GPM By Role And Side
+
+This mirrors the preliminary plan's boxplot idea. It uses the plotting sample,
+so it is an EDA view rather than an exact full-dataset distribution.
+
+```{r gpm-boxplot}
+gpm_limits <- quantile(plot_sample$gpm, probs = c(0.01, 0.99), na.rm = TRUE)
+
+ggplot(plot_sample, aes(x = role, y = gpm, fill = side)) +
+  geom_boxplot(outlier.alpha = 0.05, width = 0.65) +
+  coord_cartesian(ylim = gpm_limits) +
+  labs(
+    title = "GPM Distribution by Role and Side",
+    subtitle = paste("Sampled from date partition", sample_date),
+    x = "Role",
+    y = "Gold per minute",
+    fill = "Side"
+  )
+```
+
+## Win/Loss Scatterplot Example
+
+Scatterplots are useful for seeing whether wins and losses separate in feature
+space. Here we start with the simple relationship between GPM and XPM.
+
+```{r gpm-xpm-scatter}
+ggplot(plot_sample, aes(x = gpm, y = xp_per_minute, color = result)) +
+  geom_point(alpha = 0.25, size = 0.7) +
+  scale_color_manual(values = c(Loss = "#de2d26", Win = "#2ca25f")) +
+  labs(
+    title = "GPM vs XPM Colored by Match Result",
+    subtitle = paste("Sampled from date partition", sample_date),
+    x = "Gold per minute",
+    y = "Experience per minute",
+    color = "Result"
+  )
+```
+
+## Numerical Feature Correlations
+
+The linear regression plan uses GPM as the continuous response. A correlation
+heatmap helps flag redundant predictors before fitting a model.
+
+```{r correlation-heatmap, fig.width=8, fig.height=7}
+cor_features <- plot_sample %>%
+  transmute(
+    GPM = gpm,
+    XPM = xp_per_minute,
+    Kills = kills,
+    Deaths = deaths,
+    Assists = assists,
+    HeroDamage = hero_damage,
+    TowerDamage = tower_damage,
+    LastHits = last_hits,
+    Denies = denies,
+    Level = level,
+    MatchMinutes = match_minutes
+  )
+
+cor_matrix <- cor(cor_features, use = "pairwise.complete.obs")
+
+cor_long <- as.data.frame(as.table(cor_matrix)) %>%
+  rename(feature_x = Var1, feature_y = Var2, correlation = Freq)
+
+ggplot(cor_long, aes(x = feature_x, y = feature_y, fill = correlation)) +
+  geom_tile(color = "white") +
+  geom_text(aes(label = sprintf("%.2f", correlation)), size = 3) +
+  scale_fill_gradient2(
+    low = "#b2182b",
+    mid = "white",
+    high = "#2166ac",
+    midpoint = 0,
+    limits = c(-1, 1)
+  ) +
+  coord_equal() +
+  labs(
+    title = "Candidate Predictor Correlation Heatmap",
+    subtitle = "Use this to identify redundant variables before regression",
+    x = NULL,
+    y = NULL,
+    fill = "Correlation"
+  ) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+## Example Hero Deep Dive: Axe
+
+A scatterplot matrix, also called a pairs plot, gives a compact look at how
+features move together for one hero. This example uses Axe (`hero_id == 2`) and
+colors each point by whether the player's team won.
+
+The query still starts from the full parquet dataset, but it collects only Axe
+rows and only the columns needed for this plot. The plot then samples rows from
+that Axe-only data frame to keep the chart readable.
+
+```{r axe-feature-data}
+axe_hero_id <- 2
+
+axe_feature_rows <- player_rows %>%
+  filter(hero_id == axe_hero_id) %>%
+  select(
+    match_id,
+    dt,
+    win,
+    GPM = gpm,
+    XPM = xp_per_minute,
+    Kills = kills,
+    Deaths = deaths,
+    Assists = assists,
+    HeroDamage = hero_damage,
+    LastHits = last_hits,
+    TowerDamage = tower_damage,
+    MatchMinutes = match_minutes
+  ) %>%
+  collect() %>%
+  mutate(
+    dt = as.Date(dt),
+    result = factor(if_else(win == 1, "Win", "Loss"), levels = c("Loss", "Win"))
+  )
+
+axe_feature_rows %>%
+  summarise(
+    axe_player_rows = n(),
+    matches = n_distinct(match_id),
+    win_rate = mean(win),
+    avg_gpm = mean(GPM),
+    avg_xpm = mean(XPM),
+    avg_kills = mean(Kills),
+    avg_deaths = mean(Deaths)
+  )
+```
+
+```{r axe-gpm-xpm}
+set.seed(5205)
+axe_plot_n <- min(3000, nrow(axe_feature_rows))
+
+axe_plot_rows <- axe_feature_rows %>%
+  slice_sample(n = axe_plot_n)
+
+ggplot(axe_plot_rows, aes(x = GPM, y = XPM, color = result)) +
+  geom_point(alpha = 0.35, size = 0.9) +
+  scale_color_manual(values = c(Loss = "#de2d26", Win = "#2ca25f")) +
+  labs(
+    title = "Axe: GPM vs XPM by Match Result",
+    x = "Gold per minute",
+    y = "Experience per minute",
+    color = "Result"
+  )
+```
+
+```{r axe-feature-matrix, fig.width=10, fig.height=8}
+matrix_features <- c(
+  "GPM",
+  "XPM",
+  "Kills",
+  "Deaths",
+  "Assists",
+  "HeroDamage",
+  "LastHits"
+)
+
+point_colors <- ifelse(
+  axe_plot_rows$result == "Win",
+  "#2ca25f66",
+  "#de2d2666"
+)
+
+old_par <- par(no.readonly = TRUE)
+par(oma = c(0, 0, 4, 0))
+
+pairs(
+  as.data.frame(axe_plot_rows[, matrix_features]),
+  col = point_colors,
+  pch = 16,
+  cex = 0.35,
+  cex.labels = 1.2,
+  main = ""
+)
+
+mtext(
+  paste0(
+    "Axe Performance Feature Matrix (",
+    format(axe_plot_n, big.mark = ","),
+    " sampled player rows)\nGreen = win; red = loss"
+  ),
+  outer = TRUE,
+  side = 3,
+  line = 1,
+  cex = 1.2,
+  font = 2
+)
+
+par(old_par)
+```
+
+## Model-Ready Samples
+
+These examples are intentionally small. They show the column shape for the
+planned linear and logistic models without committing to a final model.
+
+```{r model-ready-samples}
+linear_model_sample <- plot_sample %>%
+  select(
+    gpm,
+    role,
+    side,
+    kills,
+    deaths,
+    assists,
+    hero_damage,
+    tower_damage,
+    last_hits,
+    denies,
+    xp_per_minute,
+    level,
+    match_duration
+  )
+
+logistic_model_sample <- plot_sample %>%
+  select(
+    win,
+    role,
+    side,
+    kills,
+    deaths,
+    assists,
+    hero_damage,
+    tower_damage,
+    last_hits,
+    denies,
+    xp_per_minute,
+    level,
+    match_duration
+  )
+
+head(linear_model_sample)
+head(logistic_model_sample)
+```
+
+```{r model-stubs}
+# Linear regression response: economic performance.
+gpm_model <- lm(
+  gpm ~ role + side + kills + deaths + assists +
+    hero_damage + tower_damage + last_hits + denies +
+    xp_per_minute + level + match_duration,
+  data = linear_model_sample
+)
+
+summary(gpm_model)
+
+# Logistic regression response: team win/loss.
+win_model <- glm(
+  win ~ role + side + kills + deaths + assists +
+    hero_damage + tower_damage + last_hits + denies +
+    xp_per_minute + level + match_duration,
+  data = logistic_model_sample,
+  family = binomial()
+)
+
+summary(win_model)
+```

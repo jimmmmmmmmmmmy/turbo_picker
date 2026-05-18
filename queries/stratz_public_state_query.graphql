@@ -1,0 +1,84 @@
+query GetMatchPublicState($matchId: Long!) {
+  match(id: $matchId) {
+    id
+    didRadiantWin
+    durationSeconds
+    startDateTime
+    gameMode
+    bracket
+    averageRank
+    gameVersionId
+    radiantKills
+    direKills
+    radiantNetworthLeads
+    radiantExperienceLeads
+    topLaneOutcome
+    midLaneOutcome
+    bottomLaneOutcome
+    players {
+      steamAccountId
+      heroId
+      isRadiant
+      isVictory
+      kills
+      deaths
+      assists
+      level
+      networth
+      goldPerMinute
+      experiencePerMinute
+      numLastHits
+      numDenies
+      heroDamage
+      towerDamage
+      heroHealing
+      lane
+      role
+      roleBasic
+      position
+      playerSlot
+      abilities {
+        abilityId
+        time
+        level
+        isTalent
+      }
+      stats {
+        lastHitsPerMinute
+        deniesPerMinute
+        goldPerMinute
+        experiencePerMinute
+        healPerMinute
+        heroDamagePerMinute
+        towerDamagePerMinute
+        networthPerMinute
+        impPerMinute
+        actionsPerMinute
+        killEvents {
+          time
+          target
+        }
+        deathEvents {
+          time
+          attacker
+        }
+        assistEvents {
+          time
+          target
+        }
+        itemPurchases {
+          time
+          itemId
+        }
+        runes {
+          time
+          rune
+          action
+        }
+        wardDestruction {
+          time
+        }
+      }
+    }
+  }
+}

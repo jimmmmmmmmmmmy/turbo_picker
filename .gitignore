@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+*.log
+.ipynb_checkpoints/
+
+# Large raw/backfill data is stored in S3 and Databricks, not in Git.
+project2/sample_data/
+/data/
+/artifacts/
+
+# Local generated files
+*.egg-info/
+.pytest_cache/

@@ -1,0 +1,115 @@
+{
+  "model_name": "turbo_team_win_validation_v2",
+  "trained_at_utc": "2026-05-15T16:30:12.414973+00:00",
+  "rows": 320000,
+  "matches": 160000,
+  "train_rows": 240000,
+  "validation_rows": 80000,
+  "split": "grouped_by_match_id",
+  "baseline": {
+    "base_rate": 0.5,
+    "roc_auc": 0.5,
+    "log_loss": 0.6931471805599454
+  },
+  "hero_identity_logistic": {
+    "roc_auc": 0.5936614809375,
+    "log_loss": 0.6796297452672029
+  },
+  "meta_feature_logistic": {
+    "roc_auc": 0.5669464396874999,
+    "log_loss": 0.6862209490681568,
+    "uncalibrated_roc_auc": 0.5669464403125,
+    "uncalibrated_log_loss": 0.6963467486315249,
+    "probability_shrinkage_alpha": 0.38,
+    "inner_calibration_log_loss": 0.6877163641886302,
+    "C": 0.01,
+    "numeric_features": [
+      "avg_hero_strength_pp",
+      "max_hero_strength_pp",
+      "min_hero_strength_pp",
+      "avg_trend_pp",
+      "avg_pair_synergy_pp",
+      "positive_pair_share",
+      "supported_pair_count",
+      "avg_rank_sample_weight"
+    ],
+    "decile_lift": {
+      "overall_win_rate": 0.5,
+      "top_decile_win_rate": 0.609125,
+      "bottom_decile_win_rate": 0.4025,
+      "top_decile_lift_pp": 10.912500000000003,
+      "top_minus_bottom_pp": 20.6625,
+      "deciles": [
+        {
+          "decile": 1,
+          "rows": 8000,
+          "win_rate": 0.4025,
+          "mean_score": 0.41677647429790854
+        },
+        {
+          "decile": 2,
+          "rows": 8000,
+          "win_rate": 0.444875,
+          "mean_score": 0.446525497447695
+        },
+        {
+          "decile": 3,
+          "rows": 8000,
+          "win_rate": 0.451625,
+          "mean_score": 0.46443318967064184
+        },
+        {
+          "decile": 4,
+          "rows": 8000,
+          "win_rate": 0.4825,
+          "mean_score": 0.47929201666019006
+        },
+        {
+          "decile": 5,
+          "rows": 8000,
+          "win_rate": 0.48575,
+          "mean_score": 0.4930602638204004
+        },
+        {
+          "decile": 6,
+          "rows": 8000,
+          "win_rate": 0.501375,
+          "mean_score": 0.5060376315800608
+        },
+        {
+          "decile": 7,
+          "rows": 8000,
+          "win_rate": 0.51475,
+          "mean_score": 0.5199218103092702
+        },
+        {
+          "decile": 8,
+          "rows": 8000,
+          "win_rate": 0.543125,
+          "mean_score": 0.5348778525872641
+        },
+        {
+          "decile": 9,
+          "rows": 8000,
+          "win_rate": 0.564375,
+          "mean_score": 0.5532381298143993
+        },
+        {
+          "decile": 10,
+          "rows": 8000,
+          "win_rate": 0.609125,
+          "mean_score": 0.5835649557213507
+        }
+      ]
+    }
+  },
+  "validation_notes": [
+    "Hero-identity logistic is retained as the broad composition-signal proof.",
+    "Meta-feature logistic uses train-fold hero strength and pair synergy priors, so validation rows do not leak into aggregate features.",
+    "Decile lift is reported as ranking evidence; the app score remains a quick-pick ranking index, not a guaranteed win probability."
+  ],
+  "roc_auc": 0.5669464396874999,
+  "log_loss": 0.6862209490681568,
+  "mlflow_run_id": "e206ee8aef604742ac416341e8900e2d",
+  "mlflow_run_note": "Existing Databricks MLflow run ID preserved for the previously logged hero-identity validation; this local v2 metric file was not re-logged because --log-mlflow was not used."
+}

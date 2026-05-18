@@ -1,0 +1,12 @@
+{
+  "rank_band": "legend_ancient",
+  "lane_style": "position_2",
+  "ally_heroes": [
+    20,
+    53
+  ],
+  "excluded_heroes": [
+    76
+  ],
+  "top_k": 10
+}

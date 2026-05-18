@@ -1,0 +1,24 @@
+{
+  "run_id": 366659251899223,
+  "task_run_id": 242405336395949,
+  "state": {
+    "life_cycle_state": "TERMINATED",
+    "result_state": "SUCCESS",
+    "state_message": "",
+    "user_cancelled_or_timedout": false
+  },
+  "run_page_url": "https://dbc-4a7707a4-4188.cloud.databricks.com/?o=7474653054223562#job/347238483919326/run/366659251899223",
+  "notebook_path": "/Users/james.liu27@ncf.edu/project2/turbo_meta_medallion",
+  "catalog": "workspace",
+  "schema": "turbo_meta_picker",
+  "bronze_source": "s3://dota-analytics-project2-993445502942-us-east-1/project2/bronze/stratz_ytd_backfill/opendota_turbo_ytd_matches_parquet",
+  "observed_positions_source": "s3://dota-analytics-project2-993445502942-us-east-1/project2/bronze/stratz_ytd_backfill/stratz_observed_positions_parquet",
+  "stratz_payloads": {
+    "requested_match_ids": 60000,
+    "fetched": 59999,
+    "failed": 1,
+    "observed_position_rows": 497410,
+    "observed_position_matches": 49741
+  },
+  "note": "Run used temporary presigned parquet manifests for Databricks serverless access; presigned URLs are redacted and expire."
+}

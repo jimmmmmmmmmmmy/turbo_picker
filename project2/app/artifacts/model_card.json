@@ -1,0 +1,28 @@
+{
+  "name": "Turbo Meta Picker",
+  "framing": "Quick-pick Turbo hero recommendation, not a draft assistant.",
+  "data_source": "S3 parquet OpenDota public Turbo seed plus STRATZ observed-position parquet, transformed through Databricks/local artifact export.",
+  "database_layer": "S3 bronze parquet plus Databricks Delta/Parquet medallion tables; local artifact bundle is read-only serving cache.",
+  "row_counts": {
+    "bronze_matches": 2640857,
+    "silver_matches": 2640856,
+    "silver_team_rows": 5281712,
+    "silver_hero_rows": 26408560,
+    "silver_pair_rows": 52817120,
+    "observed_position_player_rows": 26408500,
+    "observed_position_matches": 2640850,
+    "gold_hero_rows": 635,
+    "gold_pair_rows": 40004,
+    "gold_lane_style_rows": 3810
+  },
+  "limitations": [
+    "The current STRATZ observed-position evidence covers the completed May player-result enrichment, excluding any permanent no-payload STRATZ match IDs.",
+    "The current parquet seed spans the observed May OpenDota window in the backfill summary; it should not be described as complete YTD coverage until the January-April backfill finishes.",
+    "Farm-position fit uses observed STRATZ player position rows by rank band when available, with all-rank fallback.",
+    "Positive farm-position score boosts require one-sided binomial significance against the farm-position baseline after BH FDR correction within rank band and position.",
+    "Hero-rank support includes Wilson confidence intervals and p-values against the rank-band baseline, adjusted within rank band.",
+    "Ally-pair effects are support-thresholded and shrunk toward zero; team-comp mode sorts supported positive synergy ahead of generic solo strength.",
+    "The served score is a ranking index for quick picks, not a calibrated single-match win probability.",
+    "Recommendations are public-meta estimates from recent public Turbo matches, not guarantees for a single lobby."
+  ]
+}

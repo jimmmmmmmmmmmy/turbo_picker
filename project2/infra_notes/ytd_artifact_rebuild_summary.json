@@ -1,0 +1,33 @@
+{
+  "generated_at_utc": "2026-05-15T16:29:22.357910+00:00",
+  "artifact_dir": "project2/app/artifacts",
+  "table_dir": "project2/sample_data/medallion_ytd",
+  "counts": {
+    "bronze_matches": 2640857,
+    "silver_matches": 2640856,
+    "silver_team_rows": 5281712,
+    "silver_hero_rows": 26408560,
+    "silver_pair_rows": 52817120,
+    "observed_position_player_rows": 497410,
+    "observed_position_matches": 49741
+  },
+  "data_window": {
+    "start_utc": "2026-05-02T00:00:00+00:00",
+    "end_utc": "2026-05-13T23:59:56+00:00",
+    "matches": 2640857,
+    "source": "workspace.turbo_meta_picker gold tables from S3 parquet STRATZ/OpenDota backfill",
+    "databricks_run_id": 366659251899223,
+    "backfill_summary": "project2/sample_data/stratz_ytd_backfill/backfill_final_summary.json"
+  },
+  "gold_outputs": {
+    "hero_meta_rows": 635,
+    "pair_meta_rows": 40004,
+    "lane_style_rows": 3810,
+    "position_adjusted_significant_rows": 114
+  },
+  "validation_sample": {
+    "validation_team_table": "project2/sample_data/medallion_ytd/silver_turbo_team_matches_sample.parquet",
+    "sample_matches": 160000,
+    "sample_team_rows": 320000
+  }
+}

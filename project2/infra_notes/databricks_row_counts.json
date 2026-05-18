@@ -1,0 +1,17 @@
+{
+  "warehouse_id": "0801c31361edadce",
+  "statement_id": "01f1507a-13a1-189e-810d-faa316a96159",
+  "catalog": "workspace",
+  "schema": "turbo_meta_picker",
+  "counts": {
+    "bronze_opendota_public_turbo_matches": 2640857,
+    "silver_turbo_matches": 2640856,
+    "silver_turbo_team_matches": 5281712,
+    "silver_turbo_hero_matches": 26408560,
+    "silver_turbo_hero_pairs": 52817120,
+    "gold_hero_meta": 635,
+    "gold_hero_pair_synergy": 40004,
+    "bronze_stratz_observed_positions": 497410,
+    "gold_observed_position_fit": 3144
+  }
+}

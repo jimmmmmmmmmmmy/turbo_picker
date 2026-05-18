@@ -1,0 +1,543 @@
+query GetMatchFull($matchId: Long!) {
+  match(id: $matchId) {
+    id
+    didRadiantWin
+    durationSeconds
+    startDateTime
+    endDateTime
+    gameMode
+    bracket
+    averageRank
+    averageImp
+    actualRank
+    rank
+    firstBloodTime
+    lobbyType
+    numHumanPlayers
+    regionId
+    clusterId
+    gameVersionId
+    sequenceNum
+    isStats
+    parsedDateTime
+    analysisOutcome
+    predictedOutcomeWeight
+    radiantKills
+    direKills
+    radiantNetworthLeads
+    radiantExperienceLeads
+    winRates
+    predictedWinRates
+    topLaneOutcome
+    midLaneOutcome
+    bottomLaneOutcome
+    towerStatusRadiant
+    towerStatusDire
+    barracksStatusRadiant
+    barracksStatusDire
+    didRequestDownload
+    replaySalt
+    statsDateTime
+    laneReport {
+      radiant {
+        midLane { meleeCount rangeCount siegeCount denyCount neutralCount }
+        offLane { meleeCount rangeCount siegeCount denyCount neutralCount }
+        safeLane { meleeCount rangeCount siegeCount denyCount neutralCount }
+      }
+      dire {
+        midLane { meleeCount rangeCount siegeCount denyCount neutralCount }
+        offLane { meleeCount rangeCount siegeCount denyCount neutralCount }
+        safeLane { meleeCount rangeCount siegeCount denyCount neutralCount }
+      }
+    }
+    towerDeaths {
+      time
+      npcId
+      isRadiant
+      attacker
+    }
+    pickBans {
+      isPick
+      heroId
+      order
+      bannedHeroId
+      isRadiant
+      playerIndex
+      wasBannedSuccessfully
+      isCaptain
+      baseWinRate
+      adjustedWinRate
+      letter
+    }
+    chatEvents {
+      time
+      type
+      fromHeroId
+      toHeroId
+      value
+      pausedTick
+      isRadiant
+    }
+    playbackData {
+      roshanEvents {
+        time
+      }
+      wardEvents {
+        time
+      }
+      buildingEvents {
+        time
+      }
+      towerDeathEvents {
+        time
+      }
+      radiantCaptainHeroId
+      direCaptainHeroId
+      courierEvents {
+        id
+        ownerHero
+        isRadiant
+      }
+    }
+    players {
+      steamAccountId
+      heroId
+      isRadiant
+      isVictory
+      kills
+      deaths
+      assists
+      level
+      networth
+      gold
+      goldPerMinute
+      experiencePerMinute
+      numLastHits
+      numDenies
+      heroDamage
+      towerDamage
+      heroHealing
+      goldSpent
+      imp
+      award
+      lane
+      role
+      roleBasic
+      position
+      partyId
+      item0Id
+      item1Id
+      item2Id
+      item3Id
+      item4Id
+      item5Id
+      backpack0Id
+      backpack1Id
+      backpack2Id
+      neutral0Id
+      playerSlot
+      leaverStatus
+      variant
+      behavior
+      abilities {
+        abilityId
+        time
+        level
+        isTalent
+      }
+      additionalUnit {
+        item0Id item1Id item2Id item3Id item4Id item5Id
+        backpack0Id backpack1Id backpack2Id
+        neutral0Id
+      }
+      intentionalFeeding
+      isRandom
+      invisibleSeconds
+      dotaPlusHeroXp
+      streakPrediction
+      gameVersionId
+      stats {
+        lastHitsPerMinute
+        deniesPerMinute
+        goldPerMinute
+        experiencePerMinute
+        healPerMinute
+        heroDamagePerMinute
+        towerDamagePerMinute
+        heroDamageReceivedPerMinute
+        networthPerMinute
+        impPerMinute
+        actionsPerMinute
+        campStack
+        tripsFountainPerMinute
+        level
+        killEvents {
+          time
+          target
+        }
+        deathEvents {
+          time
+          attacker
+        }
+        assistEvents {
+          time
+          target
+        }
+        itemPurchases {
+          time
+          itemId
+        }
+        runes {
+          time
+          rune
+          action
+        }
+        wardDestruction {
+          time
+        }
+        wards {
+          time
+          type
+          positionX
+          positionY
+        }
+        itemUsed {
+          itemId
+          count
+        }
+        courierKills {
+          time
+          positionX
+          positionY
+        }
+        matchPlayerBuffEvent {
+          time
+          abilityId
+          itemId
+          stackCount
+        }
+        allTalks {
+          time
+          message
+          pausedTick
+        }
+        chatWheels {
+          time
+          chatWheelId
+          pauseTick
+        }
+        abilityCastReport {
+          abilityId
+          count
+          targets {
+            target
+            count
+          }
+        }
+        inventoryReport {
+          item0 { itemId charges secondaryCharges }
+          item1 { itemId charges secondaryCharges }
+          item2 { itemId charges secondaryCharges }
+          item3 { itemId charges secondaryCharges }
+          item4 { itemId charges secondaryCharges }
+          item5 { itemId charges secondaryCharges }
+          backPack0 { itemId charges secondaryCharges }
+          backPack1 { itemId charges secondaryCharges }
+          backPack2 { itemId charges secondaryCharges }
+          neutral0 { itemId charges secondaryCharges }
+        }
+        locationReport {
+          positionX
+          positionY
+        }
+        heroDamageReport {
+          dealtTotal {
+            physicalDamage
+            magicalDamage
+            pureDamage
+            stunDuration
+            slowDuration
+          }
+          receivedTotal {
+            physicalDamage
+            magicalDamage
+            pureDamage
+            stunDuration
+            slowDuration
+          }
+        }
+        towerDamageReport {
+          npcId
+          damage
+          damageCreeps
+          damageFromAbility
+        }
+        farmDistributionReport {
+          creepType {
+            id
+            count
+          }
+          creepLocation {
+            id
+            count
+          }
+          neutralLocation {
+            id
+            count
+          }
+          ancientLocation {
+            id
+            count
+          }
+          buildings {
+            id
+            count
+          }
+          buyBackGold
+          abandonGold
+          bountyGold {
+            id
+            count
+          }
+          other {
+            id
+            count
+          }
+        }
+        actionReport {
+          pingUsed
+          scanUsed
+          glyphCast
+          attackPosition
+          attackTarget
+          castPosition
+          castTarget
+          castNoTarget
+          moveToPosition
+          moveToTarget
+        }
+      }
+      playbackData {
+        abilityLearnEvents {
+          time
+          abilityId
+          levelObtained
+          level
+          isUltimate
+          isTalent
+          isMaxLevel
+        }
+        abilityUsedEvents {
+          time
+          abilityId
+          attacker
+          target
+        }
+        abilityActiveLists {
+          time
+          ability0
+          ability1
+          ability2
+          ability3
+          ability4
+          ability5
+          ability6
+          ability7
+        }
+        purchaseEvents {
+          time
+          itemId
+        }
+        itemUsedEvents {
+          time
+          itemId
+          attacker
+          target
+        }
+        buyBackEvents {
+          time
+          cost
+          heroId
+          deathTimeRemaining
+        }
+        killEvents {
+          time
+          attacker
+          isFromIllusion
+          target
+          byAbility
+          byItem
+          gold
+          xp
+          positionX
+          positionY
+          assist
+          isSolo
+          isGank
+          isInvisible
+          isSmoke
+          isTpRecently
+          isRuneEffected
+        }
+        deathEvents {
+          time
+          attacker
+          isFromIllusion
+          target
+          byAbility
+          byItem
+          goldFed
+          xpFed
+          timeDead
+          reliableGold
+          unreliableGold
+          positionX
+          positionY
+          goldLost
+          assist
+          isWardWalkThrough
+          isAttemptTpOut
+          isDieBack
+          isBurst
+          isEngagedOnDeath
+          hasHealAvailable
+          isTracked
+          isFeed
+        }
+        assistEvents {
+          time
+          attacker
+          target
+          gold
+          xp
+          subTime
+          positionX
+          positionY
+        }
+        csEvents {
+          time
+          attacker
+          isFromIllusion
+          npcId
+          byAbility
+          byItem
+          gold
+          xp
+          positionX
+          positionY
+          isCreep
+          isNeutral
+          isAncient
+          mapLocation
+        }
+        goldEvents {
+          time
+          amount
+          reason
+        }
+        experienceEvents {
+          time
+          amount
+          reason
+        }
+        heroDamageEvents {
+          time
+          attacker
+          target
+          value
+          byAbility
+          byItem
+          damageType
+          fromNpc
+          toNpc
+          fromIllusion
+          toIllusion
+          isPhysicalAttack
+          isSourceMainHero
+          isTargetMainHero
+        }
+        healEvents {
+          time
+          attacker
+          target
+          value
+          byAbility
+          byItem
+        }
+        towerDamageEvents {
+          time
+          attacker
+          npcId
+          damage
+          byAbility
+          byItem
+          fromNpc
+        }
+        runeEvents {
+          time
+          rune
+          action
+          gold
+          positionX
+          positionY
+        }
+        inventoryEvents {
+          time
+          item0 { itemId }
+          item1 { itemId }
+          item2 { itemId }
+          item3 { itemId }
+          item4 { itemId }
+          item5 { itemId }
+          backPack0 { itemId }
+          backPack1 { itemId }
+          backPack2 { itemId }
+          teleport0 { itemId }
+          neutral0 { itemId }
+        }
+        streakEvents {
+          time
+          heroId
+          type
+          value
+        }
+        playerUpdatePositionEvents {
+          time
+          x
+          y
+        }
+        playerUpdateHealthEvents {
+          time
+          hp
+          maxHp
+          mp
+          maxMp
+        }
+        playerUpdateLevelEvents {
+          time
+          level
+        }
+        playerUpdateGoldEvents {
+          time
+          gold
+          unreliableGold
+          networth
+          networthDifference
+        }
+        playerUpdateAttributeEvents {
+          time
+          agi
+          int
+          str
+        }
+        playerUpdateBattleEvents {
+          time
+          damageMinMax
+          damageBonus
+          hpRegen
+          mpRegen
+        }
+      }
+    }
+  }
+}

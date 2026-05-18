@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Turbo Meta Picker</title>
+    <link rel="stylesheet" href="/static/styles.css?v=20260516-team-dynamics-labels" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="toolbar" aria-label="Recommendation controls">
+        <div>
+          <p class="eyebrow">Dota 2 Turbo</p>
+          <h1>Turbo Meta Picker</h1>
+        </div>
+        <div class="status" id="status">Loading model...</div>
+      </section>
+
+      <section class="workspace">
+        <form class="controls" id="picker-form">
+          <div class="search-control">
+            <input id="hero-search" type="search" placeholder="Search heroes..." autocomplete="off" aria-label="Search heroes" />
+          </div>
+          <label>
+            Rank
+            <select id="rank-band"></select>
+          </label>
+          <input id="lane-style" type="hidden" value="flex" />
+          <div class="lane-buttons" role="group" aria-label="Lane filter">
+            <button class="lane-button" type="button" data-lane-mode="off_lane" aria-pressed="false">Off Lane</button>
+            <button class="lane-button" type="button" data-lane-mode="safe_lane" aria-pressed="false">Safe Lane</button>
+            <button class="lane-button" type="button" data-lane-mode="mid_lane" aria-pressed="false">Mid Lane</button>
+          </div>
+          <label>
+            Excluded heroes
+            <select id="excluded-heroes" multiple size="7"></select>
+            <div class="hero-preview-strip" id="excluded-preview" aria-live="polite"></div>
+          </label>
+          <label>
+            Top picks
+            <input id="top-k" type="number" min="1" max="10" value="10" />
+          </label>
+        </form>
+
+        <section class="results" aria-live="polite">
+          <section class="team-builder" aria-label="Team composition builder">
+            <div class="team-builder__header">
+              <div>
+                <h2>Team comp</h2>
+                <p>Drag quick picks here to update ally-aware suggestions.</p>
+              </div>
+              <div class="team-builder__actions">
+                <div id="team-comp-score" class="team-comp-score" aria-live="polite"></div>
+                <button id="clear-team" class="secondary-button" type="button">Clear</button>
+              </div>
+            </div>
+            <div id="team-bucket" class="team-bucket"></div>
+          </section>
+
+          <div class="result-header">
+            <div>
+              <h2 id="result-title">Highest win-rate quick picks</h2>
+              <p id="data-window"></p>
+            </div>
+          </div>
+          <div id="recommendations" class="recommendations-list"></div>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js?v=20260516-team-dynamics-labels"></script>
+  </body>
+</html>

@@ -1,0 +1,895 @@
+{
+  "source": "Valve Dota CDN via OpenDota hero constants",
+  "heroes": {
+    "1": {
+      "hero_id": 1,
+      "hero_name": "Anti-Mage",
+      "slug": "antimage",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/antimage.png",
+      "local_path": "/static/hero_portraits/1.png"
+    },
+    "2": {
+      "hero_id": 2,
+      "hero_name": "Axe",
+      "slug": "axe",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/axe.png",
+      "local_path": "/static/hero_portraits/2.png"
+    },
+    "3": {
+      "hero_id": 3,
+      "hero_name": "Bane",
+      "slug": "bane",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/bane.png",
+      "local_path": "/static/hero_portraits/3.png"
+    },
+    "4": {
+      "hero_id": 4,
+      "hero_name": "Bloodseeker",
+      "slug": "bloodseeker",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/bloodseeker.png",
+      "local_path": "/static/hero_portraits/4.png"
+    },
+    "5": {
+      "hero_id": 5,
+      "hero_name": "Crystal Maiden",
+      "slug": "crystal_maiden",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/crystal_maiden.png",
+      "local_path": "/static/hero_portraits/5.png"
+    },
+    "6": {
+      "hero_id": 6,
+      "hero_name": "Drow Ranger",
+      "slug": "drow_ranger",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/drow_ranger.png",
+      "local_path": "/static/hero_portraits/6.png"
+    },
+    "7": {
+      "hero_id": 7,
+      "hero_name": "Earthshaker",
+      "slug": "earthshaker",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/earthshaker.png",
+      "local_path": "/static/hero_portraits/7.png"
+    },
+    "8": {
+      "hero_id": 8,
+      "hero_name": "Juggernaut",
+      "slug": "juggernaut",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/juggernaut.png",
+      "local_path": "/static/hero_portraits/8.png"
+    },
+    "9": {
+      "hero_id": 9,
+      "hero_name": "Mirana",
+      "slug": "mirana",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/mirana.png",
+      "local_path": "/static/hero_portraits/9.png"
+    },
+    "10": {
+      "hero_id": 10,
+      "hero_name": "Morphling",
+      "slug": "morphling",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/morphling.png",
+      "local_path": "/static/hero_portraits/10.png"
+    },
+    "11": {
+      "hero_id": 11,
+      "hero_name": "Shadow Fiend",
+      "slug": "nevermore",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/nevermore.png",
+      "local_path": "/static/hero_portraits/11.png"
+    },
+    "12": {
+      "hero_id": 12,
+      "hero_name": "Phantom Lancer",
+      "slug": "phantom_lancer",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/phantom_lancer.png",
+      "local_path": "/static/hero_portraits/12.png"
+    },
+    "13": {
+      "hero_id": 13,
+      "hero_name": "Puck",
+      "slug": "puck",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/puck.png",
+      "local_path": "/static/hero_portraits/13.png"
+    },
+    "14": {
+      "hero_id": 14,
+      "hero_name": "Pudge",
+      "slug": "pudge",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/pudge.png",
+      "local_path": "/static/hero_portraits/14.png"
+    },
+    "15": {
+      "hero_id": 15,
+      "hero_name": "Razor",
+      "slug": "razor",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/razor.png",
+      "local_path": "/static/hero_portraits/15.png"
+    },
+    "16": {
+      "hero_id": 16,
+      "hero_name": "Sand King",
+      "slug": "sand_king",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/sand_king.png",
+      "local_path": "/static/hero_portraits/16.png"
+    },
+    "17": {
+      "hero_id": 17,
+      "hero_name": "Storm Spirit",
+      "slug": "storm_spirit",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/storm_spirit.png",
+      "local_path": "/static/hero_portraits/17.png"
+    },
+    "18": {
+      "hero_id": 18,
+      "hero_name": "Sven",
+      "slug": "sven",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/sven.png",
+      "local_path": "/static/hero_portraits/18.png"
+    },
+    "19": {
+      "hero_id": 19,
+      "hero_name": "Tiny",
+      "slug": "tiny",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/tiny.png",
+      "local_path": "/static/hero_portraits/19.png"
+    },
+    "20": {
+      "hero_id": 20,
+      "hero_name": "Vengeful Spirit",
+      "slug": "vengefulspirit",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/vengefulspirit.png",
+      "local_path": "/static/hero_portraits/20.png"
+    },
+    "21": {
+      "hero_id": 21,
+      "hero_name": "Windranger",
+      "slug": "windrunner",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/windrunner.png",
+      "local_path": "/static/hero_portraits/21.png"
+    },
+    "22": {
+      "hero_id": 22,
+      "hero_name": "Zeus",
+      "slug": "zuus",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/zuus.png",
+      "local_path": "/static/hero_portraits/22.png"
+    },
+    "23": {
+      "hero_id": 23,
+      "hero_name": "Kunkka",
+      "slug": "kunkka",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/kunkka.png",
+      "local_path": "/static/hero_portraits/23.png"
+    },
+    "25": {
+      "hero_id": 25,
+      "hero_name": "Lina",
+      "slug": "lina",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lina.png",
+      "local_path": "/static/hero_portraits/25.png"
+    },
+    "26": {
+      "hero_id": 26,
+      "hero_name": "Lion",
+      "slug": "lion",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lion.png",
+      "local_path": "/static/hero_portraits/26.png"
+    },
+    "27": {
+      "hero_id": 27,
+      "hero_name": "Shadow Shaman",
+      "slug": "shadow_shaman",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/shadow_shaman.png",
+      "local_path": "/static/hero_portraits/27.png"
+    },
+    "28": {
+      "hero_id": 28,
+      "hero_name": "Slardar",
+      "slug": "slardar",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/slardar.png",
+      "local_path": "/static/hero_portraits/28.png"
+    },
+    "29": {
+      "hero_id": 29,
+      "hero_name": "Tidehunter",
+      "slug": "tidehunter",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/tidehunter.png",
+      "local_path": "/static/hero_portraits/29.png"
+    },
+    "30": {
+      "hero_id": 30,
+      "hero_name": "Witch Doctor",
+      "slug": "witch_doctor",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/witch_doctor.png",
+      "local_path": "/static/hero_portraits/30.png"
+    },
+    "31": {
+      "hero_id": 31,
+      "hero_name": "Lich",
+      "slug": "lich",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lich.png",
+      "local_path": "/static/hero_portraits/31.png"
+    },
+    "32": {
+      "hero_id": 32,
+      "hero_name": "Riki",
+      "slug": "riki",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/riki.png",
+      "local_path": "/static/hero_portraits/32.png"
+    },
+    "33": {
+      "hero_id": 33,
+      "hero_name": "Enigma",
+      "slug": "enigma",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/enigma.png",
+      "local_path": "/static/hero_portraits/33.png"
+    },
+    "34": {
+      "hero_id": 34,
+      "hero_name": "Tinker",
+      "slug": "tinker",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/tinker.png",
+      "local_path": "/static/hero_portraits/34.png"
+    },
+    "35": {
+      "hero_id": 35,
+      "hero_name": "Sniper",
+      "slug": "sniper",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/sniper.png",
+      "local_path": "/static/hero_portraits/35.png"
+    },
+    "36": {
+      "hero_id": 36,
+      "hero_name": "Necrophos",
+      "slug": "necrolyte",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/necrolyte.png",
+      "local_path": "/static/hero_portraits/36.png"
+    },
+    "37": {
+      "hero_id": 37,
+      "hero_name": "Warlock",
+      "slug": "warlock",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/warlock.png",
+      "local_path": "/static/hero_portraits/37.png"
+    },
+    "38": {
+      "hero_id": 38,
+      "hero_name": "Beastmaster",
+      "slug": "beastmaster",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/beastmaster.png",
+      "local_path": "/static/hero_portraits/38.png"
+    },
+    "39": {
+      "hero_id": 39,
+      "hero_name": "Queen of Pain",
+      "slug": "queenofpain",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/queenofpain.png",
+      "local_path": "/static/hero_portraits/39.png"
+    },
+    "40": {
+      "hero_id": 40,
+      "hero_name": "Venomancer",
+      "slug": "venomancer",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/venomancer.png",
+      "local_path": "/static/hero_portraits/40.png"
+    },
+    "41": {
+      "hero_id": 41,
+      "hero_name": "Faceless Void",
+      "slug": "faceless_void",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/faceless_void.png",
+      "local_path": "/static/hero_portraits/41.png"
+    },
+    "42": {
+      "hero_id": 42,
+      "hero_name": "Wraith King",
+      "slug": "skeleton_king",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/skeleton_king.png",
+      "local_path": "/static/hero_portraits/42.png"
+    },
+    "43": {
+      "hero_id": 43,
+      "hero_name": "Death Prophet",
+      "slug": "death_prophet",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/death_prophet.png",
+      "local_path": "/static/hero_portraits/43.png"
+    },
+    "44": {
+      "hero_id": 44,
+      "hero_name": "Phantom Assassin",
+      "slug": "phantom_assassin",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/phantom_assassin.png",
+      "local_path": "/static/hero_portraits/44.png"
+    },
+    "45": {
+      "hero_id": 45,
+      "hero_name": "Pugna",
+      "slug": "pugna",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/pugna.png",
+      "local_path": "/static/hero_portraits/45.png"
+    },
+    "46": {
+      "hero_id": 46,
+      "hero_name": "Templar Assassin",
+      "slug": "templar_assassin",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/templar_assassin.png",
+      "local_path": "/static/hero_portraits/46.png"
+    },
+    "47": {
+      "hero_id": 47,
+      "hero_name": "Viper",
+      "slug": "viper",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/viper.png",
+      "local_path": "/static/hero_portraits/47.png"
+    },
+    "48": {
+      "hero_id": 48,
+      "hero_name": "Luna",
+      "slug": "luna",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/luna.png",
+      "local_path": "/static/hero_portraits/48.png"
+    },
+    "49": {
+      "hero_id": 49,
+      "hero_name": "Dragon Knight",
+      "slug": "dragon_knight",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/dragon_knight.png",
+      "local_path": "/static/hero_portraits/49.png"
+    },
+    "50": {
+      "hero_id": 50,
+      "hero_name": "Dazzle",
+      "slug": "dazzle",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/dazzle.png",
+      "local_path": "/static/hero_portraits/50.png"
+    },
+    "51": {
+      "hero_id": 51,
+      "hero_name": "Clockwerk",
+      "slug": "rattletrap",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/rattletrap.png",
+      "local_path": "/static/hero_portraits/51.png"
+    },
+    "52": {
+      "hero_id": 52,
+      "hero_name": "Leshrac",
+      "slug": "leshrac",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/leshrac.png",
+      "local_path": "/static/hero_portraits/52.png"
+    },
+    "53": {
+      "hero_id": 53,
+      "hero_name": "Nature's Prophet",
+      "slug": "furion",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/furion.png",
+      "local_path": "/static/hero_portraits/53.png"
+    },
+    "54": {
+      "hero_id": 54,
+      "hero_name": "Lifestealer",
+      "slug": "life_stealer",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/life_stealer.png",
+      "local_path": "/static/hero_portraits/54.png"
+    },
+    "55": {
+      "hero_id": 55,
+      "hero_name": "Dark Seer",
+      "slug": "dark_seer",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/dark_seer.png",
+      "local_path": "/static/hero_portraits/55.png"
+    },
+    "56": {
+      "hero_id": 56,
+      "hero_name": "Clinkz",
+      "slug": "clinkz",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/clinkz.png",
+      "local_path": "/static/hero_portraits/56.png"
+    },
+    "57": {
+      "hero_id": 57,
+      "hero_name": "Omniknight",
+      "slug": "omniknight",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/omniknight.png",
+      "local_path": "/static/hero_portraits/57.png"
+    },
+    "58": {
+      "hero_id": 58,
+      "hero_name": "Enchantress",
+      "slug": "enchantress",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/enchantress.png",
+      "local_path": "/static/hero_portraits/58.png"
+    },
+    "59": {
+      "hero_id": 59,
+      "hero_name": "Huskar",
+      "slug": "huskar",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/huskar.png",
+      "local_path": "/static/hero_portraits/59.png"
+    },
+    "60": {
+      "hero_id": 60,
+      "hero_name": "Night Stalker",
+      "slug": "night_stalker",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/night_stalker.png",
+      "local_path": "/static/hero_portraits/60.png"
+    },
+    "61": {
+      "hero_id": 61,
+      "hero_name": "Broodmother",
+      "slug": "broodmother",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/broodmother.png",
+      "local_path": "/static/hero_portraits/61.png"
+    },
+    "62": {
+      "hero_id": 62,
+      "hero_name": "Bounty Hunter",
+      "slug": "bounty_hunter",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/bounty_hunter.png",
+      "local_path": "/static/hero_portraits/62.png"
+    },
+    "63": {
+      "hero_id": 63,
+      "hero_name": "Weaver",
+      "slug": "weaver",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/weaver.png",
+      "local_path": "/static/hero_portraits/63.png"
+    },
+    "64": {
+      "hero_id": 64,
+      "hero_name": "Jakiro",
+      "slug": "jakiro",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/jakiro.png",
+      "local_path": "/static/hero_portraits/64.png"
+    },
+    "65": {
+      "hero_id": 65,
+      "hero_name": "Batrider",
+      "slug": "batrider",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/batrider.png",
+      "local_path": "/static/hero_portraits/65.png"
+    },
+    "66": {
+      "hero_id": 66,
+      "hero_name": "Chen",
+      "slug": "chen",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/chen.png",
+      "local_path": "/static/hero_portraits/66.png"
+    },
+    "67": {
+      "hero_id": 67,
+      "hero_name": "Spectre",
+      "slug": "spectre",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/spectre.png",
+      "local_path": "/static/hero_portraits/67.png"
+    },
+    "68": {
+      "hero_id": 68,
+      "hero_name": "Ancient Apparition",
+      "slug": "ancient_apparition",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/ancient_apparition.png",
+      "local_path": "/static/hero_portraits/68.png"
+    },
+    "69": {
+      "hero_id": 69,
+      "hero_name": "Doom",
+      "slug": "doom_bringer",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/doom_bringer.png",
+      "local_path": "/static/hero_portraits/69.png"
+    },
+    "70": {
+      "hero_id": 70,
+      "hero_name": "Ursa",
+      "slug": "ursa",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/ursa.png",
+      "local_path": "/static/hero_portraits/70.png"
+    },
+    "71": {
+      "hero_id": 71,
+      "hero_name": "Spirit Breaker",
+      "slug": "spirit_breaker",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/spirit_breaker.png",
+      "local_path": "/static/hero_portraits/71.png"
+    },
+    "72": {
+      "hero_id": 72,
+      "hero_name": "Gyrocopter",
+      "slug": "gyrocopter",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/gyrocopter.png",
+      "local_path": "/static/hero_portraits/72.png"
+    },
+    "73": {
+      "hero_id": 73,
+      "hero_name": "Alchemist",
+      "slug": "alchemist",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/alchemist.png",
+      "local_path": "/static/hero_portraits/73.png"
+    },
+    "74": {
+      "hero_id": 74,
+      "hero_name": "Invoker",
+      "slug": "invoker",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/invoker.png",
+      "local_path": "/static/hero_portraits/74.png"
+    },
+    "75": {
+      "hero_id": 75,
+      "hero_name": "Silencer",
+      "slug": "silencer",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/silencer.png",
+      "local_path": "/static/hero_portraits/75.png"
+    },
+    "76": {
+      "hero_id": 76,
+      "hero_name": "Outworld Destroyer",
+      "slug": "obsidian_destroyer",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/obsidian_destroyer.png",
+      "local_path": "/static/hero_portraits/76.png"
+    },
+    "77": {
+      "hero_id": 77,
+      "hero_name": "Lycan",
+      "slug": "lycan",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lycan.png",
+      "local_path": "/static/hero_portraits/77.png"
+    },
+    "78": {
+      "hero_id": 78,
+      "hero_name": "Brewmaster",
+      "slug": "brewmaster",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/brewmaster.png",
+      "local_path": "/static/hero_portraits/78.png"
+    },
+    "79": {
+      "hero_id": 79,
+      "hero_name": "Shadow Demon",
+      "slug": "shadow_demon",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/shadow_demon.png",
+      "local_path": "/static/hero_portraits/79.png"
+    },
+    "80": {
+      "hero_id": 80,
+      "hero_name": "Lone Druid",
+      "slug": "lone_druid",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/lone_druid.png",
+      "local_path": "/static/hero_portraits/80.png"
+    },
+    "81": {
+      "hero_id": 81,
+      "hero_name": "Chaos Knight",
+      "slug": "chaos_knight",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/chaos_knight.png",
+      "local_path": "/static/hero_portraits/81.png"
+    },
+    "82": {
+      "hero_id": 82,
+      "hero_name": "Meepo",
+      "slug": "meepo",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/meepo.png",
+      "local_path": "/static/hero_portraits/82.png"
+    },
+    "83": {
+      "hero_id": 83,
+      "hero_name": "Treant Protector",
+      "slug": "treant",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/treant.png",
+      "local_path": "/static/hero_portraits/83.png"
+    },
+    "84": {
+      "hero_id": 84,
+      "hero_name": "Ogre Magi",
+      "slug": "ogre_magi",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/ogre_magi.png",
+      "local_path": "/static/hero_portraits/84.png"
+    },
+    "85": {
+      "hero_id": 85,
+      "hero_name": "Undying",
+      "slug": "undying",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/undying.png",
+      "local_path": "/static/hero_portraits/85.png"
+    },
+    "86": {
+      "hero_id": 86,
+      "hero_name": "Rubick",
+      "slug": "rubick",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/rubick.png",
+      "local_path": "/static/hero_portraits/86.png"
+    },
+    "87": {
+      "hero_id": 87,
+      "hero_name": "Disruptor",
+      "slug": "disruptor",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/disruptor.png",
+      "local_path": "/static/hero_portraits/87.png"
+    },
+    "88": {
+      "hero_id": 88,
+      "hero_name": "Nyx Assassin",
+      "slug": "nyx_assassin",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/nyx_assassin.png",
+      "local_path": "/static/hero_portraits/88.png"
+    },
+    "89": {
+      "hero_id": 89,
+      "hero_name": "Naga Siren",
+      "slug": "naga_siren",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/naga_siren.png",
+      "local_path": "/static/hero_portraits/89.png"
+    },
+    "90": {
+      "hero_id": 90,
+      "hero_name": "Keeper of the Light",
+      "slug": "keeper_of_the_light",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/keeper_of_the_light.png",
+      "local_path": "/static/hero_portraits/90.png"
+    },
+    "91": {
+      "hero_id": 91,
+      "hero_name": "Io",
+      "slug": "wisp",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/wisp.png",
+      "local_path": "/static/hero_portraits/91.png"
+    },
+    "92": {
+      "hero_id": 92,
+      "hero_name": "Visage",
+      "slug": "visage",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/visage.png",
+      "local_path": "/static/hero_portraits/92.png"
+    },
+    "93": {
+      "hero_id": 93,
+      "hero_name": "Slark",
+      "slug": "slark",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/slark.png",
+      "local_path": "/static/hero_portraits/93.png"
+    },
+    "94": {
+      "hero_id": 94,
+      "hero_name": "Medusa",
+      "slug": "medusa",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/medusa.png",
+      "local_path": "/static/hero_portraits/94.png"
+    },
+    "95": {
+      "hero_id": 95,
+      "hero_name": "Troll Warlord",
+      "slug": "troll_warlord",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/troll_warlord.png",
+      "local_path": "/static/hero_portraits/95.png"
+    },
+    "96": {
+      "hero_id": 96,
+      "hero_name": "Centaur Warrunner",
+      "slug": "centaur",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/centaur.png",
+      "local_path": "/static/hero_portraits/96.png"
+    },
+    "97": {
+      "hero_id": 97,
+      "hero_name": "Magnus",
+      "slug": "magnataur",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/magnataur.png",
+      "local_path": "/static/hero_portraits/97.png"
+    },
+    "98": {
+      "hero_id": 98,
+      "hero_name": "Timbersaw",
+      "slug": "shredder",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/shredder.png",
+      "local_path": "/static/hero_portraits/98.png"
+    },
+    "99": {
+      "hero_id": 99,
+      "hero_name": "Bristleback",
+      "slug": "bristleback",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/bristleback.png",
+      "local_path": "/static/hero_portraits/99.png"
+    },
+    "100": {
+      "hero_id": 100,
+      "hero_name": "Tusk",
+      "slug": "tusk",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/tusk.png",
+      "local_path": "/static/hero_portraits/100.png"
+    },
+    "101": {
+      "hero_id": 101,
+      "hero_name": "Skywrath Mage",
+      "slug": "skywrath_mage",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/skywrath_mage.png",
+      "local_path": "/static/hero_portraits/101.png"
+    },
+    "102": {
+      "hero_id": 102,
+      "hero_name": "Abaddon",
+      "slug": "abaddon",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/abaddon.png",
+      "local_path": "/static/hero_portraits/102.png"
+    },
+    "103": {
+      "hero_id": 103,
+      "hero_name": "Elder Titan",
+      "slug": "elder_titan",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/elder_titan.png",
+      "local_path": "/static/hero_portraits/103.png"
+    },
+    "104": {
+      "hero_id": 104,
+      "hero_name": "Legion Commander",
+      "slug": "legion_commander",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/legion_commander.png",
+      "local_path": "/static/hero_portraits/104.png"
+    },
+    "105": {
+      "hero_id": 105,
+      "hero_name": "Techies",
+      "slug": "techies",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/techies.png",
+      "local_path": "/static/hero_portraits/105.png"
+    },
+    "106": {
+      "hero_id": 106,
+      "hero_name": "Ember Spirit",
+      "slug": "ember_spirit",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/ember_spirit.png",
+      "local_path": "/static/hero_portraits/106.png"
+    },
+    "107": {
+      "hero_id": 107,
+      "hero_name": "Earth Spirit",
+      "slug": "earth_spirit",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/earth_spirit.png",
+      "local_path": "/static/hero_portraits/107.png"
+    },
+    "108": {
+      "hero_id": 108,
+      "hero_name": "Underlord",
+      "slug": "abyssal_underlord",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/abyssal_underlord.png",
+      "local_path": "/static/hero_portraits/108.png"
+    },
+    "109": {
+      "hero_id": 109,
+      "hero_name": "Terrorblade",
+      "slug": "terrorblade",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/terrorblade.png",
+      "local_path": "/static/hero_portraits/109.png"
+    },
+    "110": {
+      "hero_id": 110,
+      "hero_name": "Phoenix",
+      "slug": "phoenix",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/phoenix.png",
+      "local_path": "/static/hero_portraits/110.png"
+    },
+    "111": {
+      "hero_id": 111,
+      "hero_name": "Oracle",
+      "slug": "oracle",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/oracle.png",
+      "local_path": "/static/hero_portraits/111.png"
+    },
+    "112": {
+      "hero_id": 112,
+      "hero_name": "Winter Wyvern",
+      "slug": "winter_wyvern",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/winter_wyvern.png",
+      "local_path": "/static/hero_portraits/112.png"
+    },
+    "113": {
+      "hero_id": 113,
+      "hero_name": "Arc Warden",
+      "slug": "arc_warden",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/arc_warden.png",
+      "local_path": "/static/hero_portraits/113.png"
+    },
+    "114": {
+      "hero_id": 114,
+      "hero_name": "Monkey King",
+      "slug": "monkey_king",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/monkey_king.png",
+      "local_path": "/static/hero_portraits/114.png"
+    },
+    "119": {
+      "hero_id": 119,
+      "hero_name": "Dark Willow",
+      "slug": "dark_willow",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/dark_willow.png",
+      "local_path": "/static/hero_portraits/119.png"
+    },
+    "120": {
+      "hero_id": 120,
+      "hero_name": "Pangolier",
+      "slug": "pangolier",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/pangolier.png",
+      "local_path": "/static/hero_portraits/120.png"
+    },
+    "121": {
+      "hero_id": 121,
+      "hero_name": "Grimstroke",
+      "slug": "grimstroke",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/grimstroke.png",
+      "local_path": "/static/hero_portraits/121.png"
+    },
+    "123": {
+      "hero_id": 123,
+      "hero_name": "Hoodwink",
+      "slug": "hoodwink",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/hoodwink.png",
+      "local_path": "/static/hero_portraits/123.png"
+    },
+    "126": {
+      "hero_id": 126,
+      "hero_name": "Void Spirit",
+      "slug": "void_spirit",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/void_spirit.png",
+      "local_path": "/static/hero_portraits/126.png"
+    },
+    "128": {
+      "hero_id": 128,
+      "hero_name": "Snapfire",
+      "slug": "snapfire",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/snapfire.png",
+      "local_path": "/static/hero_portraits/128.png"
+    },
+    "129": {
+      "hero_id": 129,
+      "hero_name": "Mars",
+      "slug": "mars",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/mars.png",
+      "local_path": "/static/hero_portraits/129.png"
+    },
+    "131": {
+      "hero_id": 131,
+      "hero_name": "Ringmaster",
+      "slug": "ringmaster",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/ringmaster.png",
+      "local_path": "/static/hero_portraits/131.png"
+    },
+    "135": {
+      "hero_id": 135,
+      "hero_name": "Dawnbreaker",
+      "slug": "dawnbreaker",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/dawnbreaker.png",
+      "local_path": "/static/hero_portraits/135.png"
+    },
+    "136": {
+      "hero_id": 136,
+      "hero_name": "Marci",
+      "slug": "marci",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/marci.png",
+      "local_path": "/static/hero_portraits/136.png"
+    },
+    "137": {
+      "hero_id": 137,
+      "hero_name": "Primal Beast",
+      "slug": "primal_beast",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/primal_beast.png",
+      "local_path": "/static/hero_portraits/137.png"
+    },
+    "138": {
+      "hero_id": 138,
+      "hero_name": "Muerta",
+      "slug": "muerta",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/muerta.png",
+      "local_path": "/static/hero_portraits/138.png"
+    },
+    "145": {
+      "hero_id": 145,
+      "hero_name": "Kez",
+      "slug": "kez",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/kez.png",
+      "local_path": "/static/hero_portraits/145.png"
+    },
+    "155": {
+      "hero_id": 155,
+      "hero_name": "Largo",
+      "slug": "largo",
+      "source_url": "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/largo.png",
+      "local_path": "/static/hero_portraits/155.png"
+    }
+  },
+  "missing": []
+}

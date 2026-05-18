@@ -1,0 +1,79 @@
+{
+  "model_name": "turbo_meta_picker_v1",
+  "generated_at_utc": "2026-05-16T02:55:03.631712+00:00",
+  "data_window": {
+    "start_utc": "2026-05-02T00:00:00+00:00",
+    "end_utc": "2026-05-13T23:59:56+00:00",
+    "matches": 2640857,
+    "source": "workspace.turbo_meta_picker hero/pair gold plus local STRATZ player-result parquet observed-position export",
+    "databricks_run_id": 366659251899223,
+    "backfill_summary": "project2/sample_data/stratz_ytd_backfill/backfill_final_summary.json"
+  },
+  "rank_bands": [
+    "all",
+    "crusader_archon",
+    "divine_immortal",
+    "herald_guardian",
+    "legend_ancient"
+  ],
+  "lane_styles": [
+    "flex",
+    "position_1",
+    "position_2",
+    "position_3",
+    "position_4",
+    "position_5"
+  ],
+  "lane_style_labels": {
+    "flex": "Flex",
+    "position_1": "Position 1 - safe lane core",
+    "position_2": "Position 2 - mid",
+    "position_3": "Position 3 - offlane core",
+    "position_4": "Position 4 - soft support",
+    "position_5": "Position 5 - hard support"
+  },
+  "weights": {
+    "hero_strength": 0.65,
+    "recent_trend": 0.1,
+    "lane_style_fit": 0.05,
+    "ally_synergy": 0.2
+  },
+  "team_context_sort_weights": {
+    "ally_synergy": 0.75,
+    "hero_strength": 0.2,
+    "recent_trend": 0.05,
+    "lane_style_fit": 0.0
+  },
+  "minimum_positive_team_synergy_pp": 0.25,
+  "component_scales": {
+    "hero_strength_pp": 8.0,
+    "recent_trend_pp": 5.0,
+    "ally_synergy_pp": 5.0
+  },
+  "score_center": 0.5,
+  "score_spread": 0.1,
+  "hero_rank_fallback_prior": 150.0,
+  "prior_strength": 50.0,
+  "recent_window_days": 7,
+  "recent_window_seconds": 604800,
+  "recent_window_method": "databricks_gold_recent_days",
+  "pair_shrinkage_prior": 100.0,
+  "minimum_pair_support": 15,
+  "all_band_pair_minimum_support": 30,
+  "observed_position_rows": 26408500,
+  "observed_position_matches": 2640850,
+  "observed_position_min_support": 50,
+  "observed_position_min_pick_share": 0.1,
+  "observed_position_max_penalty": 0.065,
+  "observed_position_strength_scale_pp": 8.0,
+  "observed_position_fdr_alpha": 0.05,
+  "observed_position_nominal_alpha": 0.05,
+  "observed_position_non_significant_pool_penalty": 0.08,
+  "position_signal_required_for_positive_boost": true,
+  "position_view_global_strength_discount": 0.65,
+  "max_team_heroes": 5,
+  "team_position_duplicate_penalty": 0.025,
+  "team_position_max_penalty": 0.1,
+  "score_formula": "rank_aware_position_significance_gated_additive_v4",
+  "team_context_sort_formula": "lineup_pair_interaction_no_overlap_position_balance_v4"
+}
